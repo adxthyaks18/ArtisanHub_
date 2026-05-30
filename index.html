@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ArtisanHub | Creative Community Exchange</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght=400;500;600;700&family=Playfair+Display:ital,wght=0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body data-theme="dark">
+
+    <nav class="navbar">
+        <div class="logo" onclick="navigateTo('home')">Artisan<span>Hub</span></div>
+        <ul class="nav-links">
+            <li onclick="navigateTo('home')">Home</li>
+            <li onclick="navigateTo('gallery')">Exhibition Library</li>
+            <li onclick="navigateTo('studio')">Creative Studio</li>
+            <li onclick="navigateTo('square')">The Square</li>
+            <li onclick="navigateTo('profile')" class="profile-nav-btn" id="nav-profile-tag">Create Hub</li>
+        </ul>
+        <div class="nav-utilities">
+            <button id="theme-toggle-btn" onclick="toggleThemeMode()" title="Toggle Theme">
+                <i class="fa-solid fa-sun"></i>
+            </button>
+        </div>
+    </nav>
+
+    <div id="view-portal">
+        
+        <section id="home-view" class="view-panel active">
+            <div class="story-rail" id="story-rail-target"></div>
+            
+            <div class="hero-banner">
+                <h1>A real space for <br><span>art and the hands behind it.</span></h1>
+                <p>No algorithms, no imaginary collections—just a quiet, clean corner of the internet where creators share their meticulous mandala linework, traditional paintings, and raw sketchbooks directly with one another.</p>
+                <button class="explore-btn" onclick="navigateTo('gallery')">Browse Live Exhibition</button>
+            </div>
+
+            <div class="view-padding">
+                <div class="about-card-mesh">
+                    <div class="about-text-content">
+                        <span class="aesthetic-pre-title">Why We Built This</span>
+                        <h2>Art is human. It shouldn't feel mechanical.</h2>
+                        <p>ArtisanHub started because we wanted a simple way to look at beautiful lines, detailed geometries, and traditional art styles without fighting for attention. Every single pixel you see here was put up by a real person setting up their digital workbench.</p>
+                        <div class="values-pill-row">
+                            <span class="val-pill"><i class="fa-solid fa-heart"></i> 100% Real People</span>
+                            <span class="val-pill"><i class="fa-solid fa-feather"></i> Made by Hand</span>
+                        </div>
+                    </div>
+                    <div class="about-gradient-accent-box">
+                        <div class="vibrant-orb-1"></div>
+                        <div class="vibrant-orb-2"></div>
+                        <div class="glass-overlay-card">
+                            <i class="fa-solid fa-quote-left"></i>
+                            <p>We make art to remember that we aren't machines. Let's keep our spaces feeling that way.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="view-padding community-metrics-strip">
+                <div class="global-metric-card">
+                    <i class="fa-solid fa-users"></i>
+                    <div>
+                        <h3 id="global-accounts-counter">1</h3>
+                        <p>Total Artists Checked In</p>
+                    </div>
+                </div>
+                <div class="global-metric-card">
+                    <i class="fa-solid fa-palette"></i>
+                    <div>
+                        <h3 id="global-artworks-counter">0</h3>
+                        <p>Live Artifacts Contributed</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="view-padding updates-container">
+                <div class="section-header">
+                    <h2>Live Community Spotlight</h2>
+                    <p>Cycling through pieces shared by our community.</p>
+                </div>
+                
+                <div class="global-search-wrapper-box">
+                    <i class="fa-solid fa-magnifying-glass search-icon-embed"></i>
+                    <input type="text" id="home-search-field" placeholder="Search by artwork title, category, or artist name..." oninput="handleGlobalSearchExecution(this.value)">
+                </div>
+
+                <div class="virtual-tour-card" id="spotlight-carousel-card">
+                    </div>
+            </div>
+        </section>
+
+        <section id="gallery-view" class="view-panel">
+            <div class="view-padding">
+                <div class="section-header">
+                    <h2>The Collective Library</h2>
+                    <p>Filter through real works uploaded across various artistic mediums.</p>
+                </div>
+
+                <div class="global-search-wrapper-box">
+                    <i class="fa-solid fa-magnifying-glass search-icon-embed"></i>
+                    <input type="text" id="gallery-search-field" placeholder="Search by artwork title, category, or artist name..." oninput="handleGlobalSearchExecution(this.value)">
+                </div>
+                
+                <div class="pill-bar">
+                    <button class="pill active" onclick="filterGallery('All', this)">All Works</button>
+                    <button class="pill" onclick="filterGallery('Mandala Art', this)">Mandala Art</button>
+                    <button class="pill" onclick="filterGallery('Traditional Painting', this)">Traditional Arts</button>
+                    <button class="pill" onclick="filterGallery('Digital Art', this)">Digital Art</button>
+                    <button class="pill" onclick="filterGallery('Sketches & Pencil', this)">Sketches & Pencil</button>
+                    <button class="pill" onclick="filterGallery('Others', this)">Others</button>
+                </div>
+
+                <div id="gallery-grid-target" class="gallery-masonry-layout"></div>
+            </div>
+        </section>
+
+        <section id="studio-view" class="view-panel">
+            <div class="view-padding">
+                <div class="section-header">
+                    <h2>Digital Sketchpad</h2>
+                    <p>Draft quick layout patterns or test designs directly on the canvas panel.</p>
+                </div>
+                <div class="studio-workspace">
+                    <div class="studio-toolbar">
+                        <div class="tool-group">
+                            <label>Color</label>
+                            <input type="color" id="canvas-color-picker" value="#d4af37">
+                        </div>
+                        <div class="tool-group">
+                            <label>Brush Size (<span id="brush-size-val">5</span>px)</label>
+                            <input type="range" id="canvas-brush-slider" min="1" max="25" value="5" oninput="document.getElementById('brush-size-val').innerText = this.value">
+                        </div>
+                        <button onclick="clearStudioCanvas()" class="tool-btn clear-btn"><i class="fa-solid fa-trash-can"></i> Reset Canvas</button>
+                        <button onclick="exportCanvasToExhibition()" class="tool-btn export-btn"><i class="fa-solid fa-file-export"></i> Publish to Library</button>
+                    </div>
+                    <div class="canvas-container-box">
+                        <canvas id="studio-sketchpad" width="720" height="460"></canvas>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="square-view" class="view-panel">
+            <div class="view-padding">
+                <div class="square-card">
+                    <h2>The Community Square</h2>
+                    <p class="subtitle" style="color:var(--text-secondary); font-size:0.95rem; margin-bottom:1.5rem;">Real-time critiques, community logs, and design thoughts from fellow creators.</p>
+                    <div id="message-wall" class="message-wall"></div>
+                    <div class="message-input-area">
+                        <input type="text" id="square-message-input" placeholder="Share a thought or critique...">
+                        <button onclick="publishSquareMessage()"><i class="fa-solid fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="profile-view" class="view-panel">
+            <div class="view-padding profile-grid">
+                
+                <div class="profile-card">
+                    <div class="avatar-wrapper">
+                        <img id="profile-avatar-display" src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150" alt="Avatar">
+                        <label for="avatar-file-upload" class="avatar-edit-label" title="Upload New Profile Photo">
+                            <i class="fa-solid fa-camera"></i>
+                        </label>
+                        <input type="file" id="avatar-file-upload" accept="image/*" onchange="processAvatarChange(event)" style="display:none;">
+                    </div>
+                    
+                    <h2 id="profile-name-display">Guest Creator</h2>
+                    <span class="artist-status-badge">Verified Human</span>
+
+                    <div class="instagram-style-stats-row">
+                        <div class="stat-node">
+                            <strong id="metric-total-posts">0</strong>
+                            <small>posts</small>
+                        </div>
+                        <div class="stat-node">
+                            <strong id="profile-follower-count">0</strong>
+                            <small>followers</small>
+                        </div>
+                        <div class="stat-node">
+                            <strong id="profile-following-count">0</strong>
+                            <small>following</small>
+                        </div>
+                    </div>
+
+                    <div class="artist-external-socials-row">
+                        <a id="lnk-insta" href="#" target="_blank" class="social-network-anchor"><i class="fa-brands fa-instagram"></i></a>
+                        <a id="lnk-pinterest" href="#" target="_blank" class="social-network-anchor"><i class="fa-brands fa-pinterest"></i></a>
+                    </div>
+
+                    <div class="profile-interaction-button-tray">
+                        <button class="follow-action-toggle-btn" id="profile-follow-action-btn" onclick="toggleMockFollowerCount()">
+                            <i class="fa-solid fa-user-plus"></i> Follow Artist
+                        </button>
+                        <button class="message-artist-direct-btn" onclick="openDirectMessageTerminalFromProfile()">
+                            <i class="fa-solid fa-comment-dots"></i> Message
+                        </button>
+                    </div>
+                    
+                    <button class="account-delete-btn" onclick="clearLocalSession()">Reset Workspace</button>
+                </div>
+
+                <div class="forms-container">
+                    
+                    <div class="upload-form-box">
+                        <h3>Update Profile Details</h3>
+                        <div class="form-layout">
+                            <input type="text" id="input-artist-username" placeholder="Change Display Name">
+                            <div class="dual-social-input-row">
+                                <div class="social-input-wrapper">
+                                    <i class="fa-brands fa-instagram"></i>
+                                    <input type="text" id="input-social-insta" placeholder="Instagram Profile Link">
+                                </div>
+                                <div class="social-input-wrapper">
+                                    <i class="fa-brands fa-pinterest"></i>
+                                    <input type="text" id="input-social-pin" placeholder="Pinterest Profile Link">
+                                </div>
+                            </div>
+                            <button class="submit-art-btn" onclick="registerArtistProfile()">Save Changes</button>
+                        </div>
+                    </div>
+
+                    <div class="upload-form-box">
+                        <h3>Submit New Artwork</h3>
+                        <div class="form-layout">
+                            <input type="text" id="form-title" placeholder="Artwork Title">
+                            <textarea id="form-caption" placeholder="Write a short description or note about materials, inspiration, or process..."></textarea>
+                            <select id="form-category">
+                                <option value="Mandala Art">Mandala Art</option>
+                                <option value="Traditional Painting">Traditional Arts</option>
+                                <option value="Digital Art">Digital Art</option>
+                                <option value="Sketches & Pencil">Sketches & Pencil</option>
+                                <option value="Others">Others</option>
+                            </select>
+                            
+                            <div class="native-file-upload-dropzone">
+                                <label class="file-dropzone-label" for="form-image-file">
+                                    <i class="fa-solid fa-cloud-arrow-up"></i>
+                                    <span>Click to upload image file from device</span>
+                                </label>
+                                <input type="file" id="form-image-file" accept="image/*" onchange="displayUploadConfirmationText(this, 'artwork-file-feedback')">
+                                <div id="artwork-file-feedback" class="upload-feedback-text"></div>
+                            </div>
+
+                            <button class="submit-art-btn" onclick="handleNewArtUpload()">Publish To Live Exhibition</button>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <input type="file" id="direct-hardware-story-ingestion-control" accept="image/*" onchange="processDirectHardwareStoryIngestion(event)" style="display:none;">
+
+    <div id="global-art-viewer-modal" class="exhibition-modal-overlay" onclick="closeArtExhibitModal()">
+        <div class="exhibition-modal-card" onclick="event.stopPropagation()">
+            <span class="modal-close-trigger" onclick="closeArtExhibitModal()">&times;</span>
+            <div class="exhibition-split-layout">
+                <div class="exhibition-modal-media">
+                    <img id="modal-art-image" src="" alt="Exhibited Artwork Detail Image">
+                </div>
+                <div class="exhibition-modal-details-feed">
+                    <div class="exhibition-modal-header">
+                        <div class="title-timestamp-row">
+                            <h2 id="modal-art-title">Artwork Title Framework</h2>
+                            <span id="modal-art-timestamp" class="runtime-timestamp-stamp">Just now</span>
+                        </div>
+                        <span id="modal-art-category" class="category-tag">Category</span>
+                        <p class="author-byline">Uploaded By: <strong id="modal-art-author">User</strong></p>
+                        
+                        <div class="modal-artist-networks" id="modal-artist-socials-target"></div>
+                        
+                        <p id="modal-art-caption" class="caption-block">Caption Content Block Details Here...</p>
+                    </div>
+
+                    <div class="exhibition-social-analytics">
+                        <button class="interaction-btn like-btn" id="modal-like-action-trigger" onclick="handleLikeIncrement()">
+                            <i class="fa-solid fa-heart"></i> <span id="modal-like-count">0</span> Likes
+                        </button>
+                        <button class="interaction-btn report-btn" onclick="openReasonedAuditReportModal()">
+                            <i class="fa-solid fa-flag"></i> Report Work
+                        </button>
+                    </div>
+
+                    <div class="comments-section-container">
+                        <h4>Comments</h4>
+                        <div id="modal-comments-feed" class="comments-feed-display"></div>
+                        <div class="comment-input-box-wrapper">
+                            <input type="text" id="modal-new-comment-input" placeholder="Add a comment...">
+                            <button onclick="submitNewCommentToExhibit()">Post</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="reasoned-report-modal-overlay" class="exhibition-modal-overlay" onclick="closeReasonedAuditReportModal()">
+        <div class="story-creator-modal-card" onclick="event.stopPropagation()">
+            <span class="modal-close-trigger" onclick="closeReasonedAuditReportModal()">&times;</span>
+            <h3>Report This Artwork</h3>
+            <p style="color:var(--text-secondary); font-size:0.88rem; margin-bottom:1.2rem;">Help us keep the community clean. Why should this content be reviewed?</p>
+            <div class="form-layout">
+                <select id="report-reason-dropdown">
+                    <option value="Not Real Art (AI generated, stock image, etc.)">Not Real Art (AI generated, stock image, etc.)</option>
+                    <option value="Copyright/Intellectual Theft">Copyright/Intellectual Theft</option>
+                    <option value="Inappropriate/Offensive Content">Inappropriate/Offensive Content</option>
+                    <option value="Spam or Off-Topic Advertising">Spam or Off-Topic Advertising</option>
+                </select>
+                <textarea id="report-reason-narrative" placeholder="Optional: Provide more details to help platform moderators look into this..."></textarea>
+                <button class="submit-art-btn" onclick="submitReasonedIncidentAuditLog()" style="background:#e74c3c; color:#ffffff;">Submit Official Report</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="direct-message-terminal-modal" class="exhibition-modal-overlay" onclick="closeDirectMessageTerminal()">
+        <div class="story-creator-modal-card" onclick="event.stopPropagation()">
+            <span class="modal-close-trigger" onclick="closeDirectMessageTerminal()">&times;</span>
+            <h3 id="dm-modal-title-display">Chat with Artist</h3>
+            
+            <div class="testing-chat-identity-row">
+                <label for="chat-sender-identity-select">Send message as:</label>
+                <select id="chat-sender-identity-select">
+                    <option value="You">You (Logged In User)</option>
+                    <option value="Artist">The Selected Artist</option>
+                </select>
+            </div>
+
+            <div class="form-layout">
+                <div class="message-wall" id="dm-conversation-wall" style="height:220px;"></div>
+                <div class="message-input-area">
+                    <input type="text" id="dm-terminal-text-field" placeholder="Type a direct private note...">
+                    <button onclick="dispatchDirectPrivateMessageInstance()"><i class="fa-solid fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="story-viewer-overlay" class="story-overlay" onclick="closeStoryViewer()">
+        <div class="story-card-body" onclick="event.stopPropagation()">
+            <div class="story-timeline-track"><div class="story-timeline-fill" id="story-ticker-line"></div></div>
+            <div class="story-header-author" id="story-author-display-tag"></div>
+            <img id="story-main-image-render" src="" alt="Story Frame Render">
+            <span id="story-timestamp-display-tag" class="story-time-stamp-overlay">Just now</span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
